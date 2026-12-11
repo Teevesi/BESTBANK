@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Account Details</title>
+</head>
+<body>
+
+    <h2>BESTBANK - Account Details</h2>
+
+    <p>Account ID: {{ account.id }}</p>
+    <p>Account Owner: {{ account.user.username }}</p>
+    <p>Balance: {{ account.balance }} €</p>
+
+    <a href="{% url 'dashboard' %}">Back to dashboard</a>
+
+</body>
+</html>

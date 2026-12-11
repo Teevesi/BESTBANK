@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <h2> Welcome to BESTBANK!</h2>
+
+    <p>Transaction window!</p>
+    
+    <p>Welcome, {{ request.user.username}}!</p>
+
+    <p>Account balance: {{ account.balance }} €</p>
+
+    <h3>Make a transfer</h3>
+
+    <form method="POST" action="{% url 'transaction' %}">
+        {% csrf_token %}
+
+        <label for="receiver">Choose a recipient:</label>
+
+        <select name="receiver" id="receiver">
+            {% for recipient in recipients %}
+                <option value="{{ recipient.id }}">{{ recipient.user.username }}</option>
+            {% empty %}
+                <option disabled>No other users available</option>
+            {% endfor %}
+        </select>
+
+        <br><br/>
+
+        <label>Amount:</label>
+        <input type="number" name="amount" min="0.01" step="0.01" required>
+
+        <br><br/>
+
+        <button type="submit">Confirm Transaction</button>
+
+        {% if messages %}
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    </form>
+
+    <p>Back to dashboard</p>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+
+    <br><br/>
+
+    <a href="{% url 'transaction_search' %}">
+    Search Transactions
+    </a>
+
+    <h3> Transactions: </h3>
+
+    {% for transaction in transactions %}
+    <div>
+        {% if transaction.sender_id == account.id %}
+
+        <p>
+            Sent {{ transaction.amount }} € to 
+            {{ transaction.receiver.user.username }}
+        </p>
+        {% else %}
+
+        <p>
+            Received {{ transaction.amount }} € from
+            {{ transaction.sender.user.username }}
+        </p>
+        {% endif %}
+
+        <small>{{ transaction.date }}</small>
+        <hr>
+    </body>
+
+    {% empty %}
+        <p>No transaction history yet.</p>
+    {% endfor %}
+</body>
+</html>

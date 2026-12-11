@@ -1,0 +1,37 @@
+<h2>Search Transactions</h2>
+
+<a href="{% url 'dashboard' %}">
+    Back to dashboard
+</a>
+<br><br/>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input 
+    type="text"
+    name="search_query"
+    placeholder="Search recipient username"
+    style="width: 600px; padding: 10px;"
+    value="{{ search_query }}"
+    required>
+
+    <button type="submit">Search</button>
+</form>
+
+{% if results %}
+    <h3>Search Results</h3>
+
+    {% for transaction in results %}
+        <p>Transaction ID: {{ transaction.0 }}</p>
+        <p>Sender account ID: {{ transaction.3 }}</p>
+        <p>Receiver account ID: {{ transaction.2 }}</p>
+        <p>Amount: {{ transaction.1 }} €</p>
+        <hr>
+    {% endfor %}
+
+{% elif search_query %}
+    <p>No transactions found.</p>
+{% endif %}
+
+
